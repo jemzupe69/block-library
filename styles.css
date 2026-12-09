@@ -102,3 +102,31 @@
   .hero-search{gap:7px;padding-left:11px}
   .hero-search button{padding:11px 10px}
 }
+
+
+/* Final visual pass: photographic Minecraft category covers and simplified hero. */
+.hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:104px;padding-bottom:94px}
+.hero-copy{max-width:790px}
+.hero h1{max-width:780px;font-size:clamp(54px,6.6vw,86px)}
+.hero-description{max-width:650px;font-size:15px}
+.hero-search{max-width:600px}
+.hero-visual,.hero-index{display:none!important}
+.category-card{padding:14px;min-height:310px}
+.cat-art{height:158px;margin-bottom:18px;background-position:center;background-size:cover;background-repeat:no-repeat;box-shadow:inset 0 -45px 60px #080b10a8}
+.art-blue{background-image:linear-gradient(180deg,#07101a08 35%,#080b10a8 100%),url("https://cdn.minecraft-schematics.com/pictures/27511/large-picture-27511.jpg?time=1765902029")}
+.art-green{background-image:linear-gradient(180deg,#07101a08 35%,#080b10a8 100%),url("https://minecraft.fr/wp-content/uploads/2020/12/across-the-time-2-owsastr.jpg")}
+.art-orange{background-image:linear-gradient(180deg,#07101a08 35%,#080b10a8 100%),url("https://cdn.zonacraft.ru/entity_images/acc0a2b4-bd98-4ae1-8469-208eeaf50778.webp")}
+.art-purple{background-image:linear-gradient(180deg,#07101a08 35%,#080b10a8 100%),url("https://mcdl-addons.com/uploads/posts/2024-03/1711097750_realsource-realistic-rtx-pack_4-1.jpeg")}
+.cat-art:before,.cat-art:after{display:none}
+.cat-content{position:relative;z-index:1}
+.cat-content small{color:#c8b9ff}
+.category-card:hover .cat-art{filter:saturate(1.12) brightness(1.08)}
+.outline-button{text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+a.header-join{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:700px){
+ .hero{padding:58px 18px 62px}
+ .hero h1{font-size:clamp(43px,11vw,58px);letter-spacing:-2.8px}
+ .hero-description{font-size:12px}
+ .category-card{min-height:255px}
+ .cat-art{height:118px}
+}
