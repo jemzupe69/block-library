@@ -99,3 +99,100 @@ create policy "Users can add own downloads" on public.user_downloads for insert 
 
 grant select on public.profiles, public.badges, public.user_badges to anon, authenticated;
 grant select, insert on public.user_downloads to authenticated;
+
+
+-- Panel administratora i odznaki za zatwierdzone projekty
+create table if not exists public.admin_users (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
+create or replace function public.is_block_library_admin()
+returns boolean language sql stable security definer set search_path = public
+as $$
+  select exists (select 1 from public.admin_users where user_id = (select auth.uid()));
+$$;
+
+create table if not exists public.approved_projects (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  project_name text not null,
+  approved_by uuid not null references public.admin_users(user_id),
+  approved_at timestamptz not null default now()
+);
+create index if not exists approved_projects_user_idx on public.approved_projects(user_id);
+
+insert into public.badges (id,name,description,icon) values
+ ('collector_100','Legenda biblioteki','Pobrałeś 100 zasobów.','👑'),
+ ('creator_project_1','Pierwszy zaakceptowany projekt','Administrator zaakceptował Twój pierwszy projekt.','🧱'),
+ ('creator_project_3','Doświadczony twórca','Administrator zaakceptował 3 Twoje projekty.','🏗️'),
+ ('founder','Założyciel','Specjalna odznaka nadana przez administratora.','⭐'),
+ ('veteran','Weteran','Specjalna odznaka za staż na stronie.','🎖️'),
+ ('active_7','Aktywny użytkownik','Specjalna odznaka za aktywność.','🔥')
+on conflict (id) do update set name=excluded.name, description=excluded.description, icon=excluded.icon;
+
+create or replace function public.award_project_badges()
+returns trigger language plpgsql security definer set search_path = public
+as $$
+declare approved_count integer;
+begin
+  select count(*) into approved_count from public.approved_projects where user_id = new.user_id;
+  if approved_count >= 1 then
+    insert into public.user_badges(user_id,badge_id) values(new.user_id,'creator_project_1') on conflict do nothing;
+  end if;
+  if approved_count >= 3 then
+    insert into public.user_badges(user_id,badge_id) values(new.user_id,'creator_project_3') on conflict do nothing;
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists on_project_approved_award_badges on public.approved_projects;
+create trigger on_project_approved_award_badges after insert on public.approved_projects
+for each row execute procedure public.award_project_badges();
+
+create or replace function public.track_user_download()
+returns trigger language plpgsql security definer set search_path = public
+as $$
+declare total_downloads integer;
+begin
+  update public.profiles set downloads_count = downloads_count + 1 where id = new.user_id
+  returning downloads_count into total_downloads;
+  if total_downloads >= 1 then
+    insert into public.user_badges(user_id,badge_id) values(new.user_id,'first_download') on conflict do nothing;
+  end if;
+  if total_downloads >= 5 then
+    insert into public.user_badges(user_id,badge_id) values(new.user_id,'collector_5') on conflict do nothing;
+  end if;
+  if total_downloads >= 25 then
+    insert into public.user_badges(user_id,badge_id) values(new.user_id,'collector_25') on conflict do nothing;
+  end if;
+  if total_downloads >= 100 then
+    insert into public.user_badges(user_id,badge_id) values(new.user_id,'collector_100') on conflict do nothing;
+  end if;
+  return new;
+end;
+$$;
+
+alter table public.admin_users enable row level security;
+alter table public.approved_projects enable row level security;
+drop policy if exists "Admins can read admin list" on public.admin_users;
+create policy "Admins can read admin list" on public.admin_users
+for select to authenticated using (public.is_block_library_admin());
+
+drop policy if exists "Approved projects are public" on public.approved_projects;
+create policy "Approved projects are public" on public.approved_projects for select using (true);
+drop policy if exists "Admins can approve projects" on public.approved_projects;
+create policy "Admins can approve projects" on public.approved_projects
+for insert to authenticated with check (public.is_block_library_admin() and approved_by = (select auth.uid()));
+drop policy if exists "Admins can remove project approvals" on public.approved_projects;
+create policy "Admins can remove project approvals" on public.approved_projects
+for delete to authenticated using (public.is_block_library_admin());
+
+drop policy if exists "Admins can grant or revoke badges" on public.user_badges;
+create policy "Admins can grant or revoke badges" on public.user_badges
+for all to authenticated using (public.is_block_library_admin())
+with check (public.is_block_library_admin());
+
+grant select on public.approved_projects to anon, authenticated;
+grant insert, delete on public.approved_projects to authenticated;
+grant select, insert, delete on public.user_badges to authenticated;
