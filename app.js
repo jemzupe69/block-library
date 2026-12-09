@@ -81,9 +81,12 @@ function render() {
   empty.hidden = visible.length > 0;
   grid.innerHTML = visible.map(resource => `
     <article class="resource-card">
+      ${resource.imageUrl ? `<img class="resource-image" src="${escapeHTML(resource.imageUrl)}" alt="" loading="lazy">` : ""}
+      <div class="resource-card-copy"><span class="resource-category">${escapeHTML(resource.category)}</span>
       <h3>${escapeHTML(resource.title)}</h3>
       <p>${escapeHTML(resource.description)}</p>
       ${resource.downloadUrl ? `<a class="resource-download" href="${escapeHTML(resource.downloadUrl)}" data-download download>Pobierz <span>↓</span></a>` : ""}
+      </div>
     </article>
   `).join("");
 }
@@ -136,4 +139,22 @@ document.getElementById("mobileMenu").addEventListener("click", () => {
   showModal("Nawigacja", "Wybierz sekcję: Biblioteka, Kategorie lub O projekcie. Możesz przewinąć stronę, aby do nich przejść.");
 });
 
+async function loadPublishedResources() {
+  const config = window.BLOCK_LIBRARY_PUBLIC_CONFIG || {};
+  if (!config.url || !config.anonKey || !window.supabase) return;
+  try {
+    const client = window.supabase.createClient(config.url, config.anonKey);
+    const result = await client.from("resources").select("id,title,category,description,download_url,image_url,downloads_count").order("created_at", { ascending: false });
+    if (result.error) throw result.error;
+    resources = (result.data || []).map(item => ({
+      id: item.id, title: item.title, category: item.category,
+      description: item.description, downloadUrl: item.download_url,
+      imageUrl: item.image_url, tags: ""
+    }));
+    render();
+  } catch (error) {
+    console.error("Nie udało się pobrać biblioteki:", error);
+  }
+}
 render();
+loadPublishedResources();
