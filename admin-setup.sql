@@ -33,7 +33,7 @@ create policy "Admins delete Block Library files" on storage.objects for delete 
 using(bucket_id='resources' and public.is_block_library_admin());
 -- Dodaj pierwszego administratora. Konto musi już istnieć w Supabase Auth.
 insert into public.admin_users(user_id)
-select id from auth.users where lower(email)=lower('ADMIN_EMAIL')
+select id from auth.users where lower(email)=lower('boskijakubowski2013@gmail.com')
 on conflict(user_id) do nothing;
 
 
