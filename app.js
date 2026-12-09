@@ -1,5 +1,5 @@
 // Katalog pozostaje pusty do czasu dodania prawdziwych publikacji.
-const resources = [];
+let resources = [];
 let activeFilter = "Wszystko";
 
 const grid = document.getElementById("resourceGrid");
