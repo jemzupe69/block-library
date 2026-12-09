@@ -260,3 +260,5 @@ a.header-join{display:inline-flex;align-items:center;text-decoration:none}
 .profile-badge small{margin-top:5px;color:var(--muted);font-size:10px;line-height:1.5}
 .profile-message{color:var(--muted);font-size:12px;line-height:1.7}
 @media(max-width:600px){.account-modal{padding:25px 20px}.profile-page{margin:38px auto 70px}.profile-card{padding:22px}.profile-head h1{font-size:24px}.profile-avatar{width:68px;height:68px}.profile-badges{grid-template-columns:1fr}}
+
+.resource-image{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#171b28}.resource-card-copy{padding:18px}.resource-category{display:inline-block;color:#b9a5ff;font-size:9px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.resource-card h3{margin:9px 0;font-size:17px}.resource-card p{min-height:44px}.resource-download{display:inline-flex;align-items:center;gap:12px;margin-top:8px;color:#c6b5ff;text-decoration:none;font-size:12px;font-weight:800}
