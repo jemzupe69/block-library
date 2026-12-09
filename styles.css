@@ -113,10 +113,10 @@
 .hero-visual,.hero-index{display:none!important}
 .category-card{padding:14px;min-height:310px}
 .cat-art{height:158px;margin-bottom:18px;background-position:center;background-size:cover;background-repeat:no-repeat;box-shadow:inset 0 -45px 60px #080b10a8}
-.art-blue{background-image:linear-gradient(180deg,#07101a08 35%,#080b10a8 100%),url("https://cdn.minecraft-schematics.com/pictures/27511/large-picture-27511.jpg?time=1765902029")}
-.art-green{background-image:linear-gradient(180deg,#07101a08 35%,#080b10a8 100%),url("https://minecraft.fr/wp-content/uploads/2020/12/across-the-time-2-owsastr.jpg")}
-.art-orange{background-image:linear-gradient(180deg,#07101a08 35%,#080b10a8 100%),url("https://cdn.zonacraft.ru/entity_images/acc0a2b4-bd98-4ae1-8469-208eeaf50778.webp")}
-.art-purple{background-image:linear-gradient(180deg,#07101a08 35%,#080b10a8 100%),url("https://mcdl-addons.com/uploads/posts/2024-03/1711097750_realsource-realistic-rtx-pack_4-1.jpeg")}
+.art-blue{background-image:linear-gradient(180deg,#07101a08 35%,#080b10a8 100%),url("https://static.planetminecraft.com/files/image/minecraft/project/2024/536/18351393-large-modern_l.webp")}
+.art-green{background-image:linear-gradient(180deg,#07101a08 35%,#080b10a8 100%),url("https://static.planetminecraft.com/files/image/minecraft/project/2022/156/15670813_xl.jpg")}
+.art-orange{background-image:linear-gradient(180deg,#07101a08 35%,#080b10a8 100%),url("https://media.forgecdn.net/attachments/954/699/creation-jar-mod-screenshot-2.jpg")}
+.art-purple{background-image:linear-gradient(180deg,#07101a08 35%,#080b10a8 100%),url("https://minecraft.fr/wp-content/uploads/2019/09/realistico-pack-minecraft-terre.jpg")}
 .cat-art:before,.cat-art:after{display:none}
 .cat-content{position:relative;z-index:1}
 .cat-content small{color:#c8b9ff}
