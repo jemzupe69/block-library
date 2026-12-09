@@ -25,3 +25,80 @@
 .hero-visual{filter:drop-shadow(0 18px 30px #0003)}
 .empty-library{background:radial-gradient(ellipse at 18% 50%,#8d79c812,transparent 42%),linear-gradient(125deg,#111722,#0e131b);border-style:solid;border-color:#ffffff12}
 @media(max-width:700px){.category-card{min-height:250px}.cat-art{height:105px;margin-bottom:15px}}
+
+
+/* Layout repair — consistent spacing, alignment and responsive order */
+.site-header{width:100%;max-width:1320px;margin:0 auto;padding-inline:clamp(18px,4vw,48px)}
+.hero{width:100%;max-width:1320px;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);padding:clamp(58px,7vw,92px) clamp(18px,4vw,48px) 76px}
+.hero-copy{min-width:0}
+.hero h1{max-width:660px}
+.hero-visual{width:100%;min-width:0}
+.world-window{width:100%}
+.quick-strip,.section,.about-band,.site-footer{width:calc(100% - 48px);max-width:1236px}
+.category-grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.category-card{width:100%;min-width:0;min-height:290px}
+.cat-content{width:100%;min-width:0}
+.cat-content>span{max-width:100%}
+.catalog-tools{min-width:0}
+.filter-list{min-width:0}
+.empty-library{width:100%;min-width:0}
+.empty-copy{min-width:0}
+.about-band{grid-template-columns:130px minmax(0,1fr) auto}
+.about-copy{min-width:0}
+.site-footer{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+@media(max-width:1050px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:28px}
+  .hero h1{font-size:clamp(46px,5.3vw,60px);letter-spacing:-2.8px}
+  .quick-strip,.section,.about-band,.site-footer{width:calc(100% - 40px);margin-left:auto;margin-right:auto}
+  .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .category-card{min-height:270px}
+  .about-band{grid-template-columns:90px minmax(0,1fr);gap:24px}
+  .about-action{grid-column:2}
+  .site-footer{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  .site-header{height:68px;padding-inline:18px}
+  .hero{display:flex;flex-direction:column;align-items:stretch;gap:26px;padding:38px 18px 48px}
+  .hero-copy{order:0}
+  .hero-visual{order:1;height:285px;padding:10px 0}
+  .hero h1{font-size:clamp(39px,10vw,49px);line-height:1.08;letter-spacing:-2.4px;margin:20px 0 15px}
+  .hero-description{max-width:560px}
+  .hero-search{width:100%;max-width:none}
+  .world-window{height:215px;transform:none}
+  .visual-glow{right:15%;width:65%;height:210px}
+  .note-a{left:4px;top:36px}
+  .note-b{right:4px;bottom:28px}
+  .quick-strip{width:calc(100% - 36px);margin:0 auto 70px}
+  .section{width:calc(100% - 36px);margin:0 auto 76px}
+  .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .category-card{min-height:250px;padding:13px}
+  .cat-art{height:100px;margin-bottom:14px}
+  .cat-content b{font-size:14px}
+  .cat-content>span{font-size:9px;line-height:1.55}
+  .library-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+  .library-heading>div:first-child{min-width:0}
+  .library-heading h2{font-size:clamp(24px,6.5vw,30px)}
+  .library-counter{flex:none}
+  .catalog-tools{display:flex;flex-direction:column;align-items:stretch}
+  .filter-list{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .filter-tab{flex:none}
+  .catalog-search{width:100%}
+  .empty-library{display:flex;flex-direction:column;gap:10px;text-align:center;padding:30px 18px}
+  .empty-graphic{margin:0 auto;height:125px}
+  .empty-copy{width:100%}
+  .about-band{width:calc(100% - 36px);margin:0 auto 60px;padding:28px 22px;display:grid;grid-template-columns:1fr;gap:18px}
+  .about-mark{font-size:34px}
+  .about-action{grid-column:auto;margin-top:5px}
+  .site-footer{width:calc(100% - 36px);margin:0 auto;padding:24px 0;display:grid;grid-template-columns:1fr;gap:13px}
+  .footer-note,.footer-links,.site-footer>small{grid-column:auto;grid-row:auto}
+  .footer-links{flex-wrap:wrap}
+}
+@media(max-width:420px){
+  .category-grid{grid-template-columns:1fr}
+  .category-card{min-height:225px}
+  .cat-art{height:115px}
+  .library-heading{display:block}
+  .library-counter{margin-top:14px;border-left:0;padding-left:0}
+  .hero-search{gap:7px;padding-left:11px}
+  .hero-search button{padding:11px 10px}
+}
