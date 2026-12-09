@@ -7,6 +7,52 @@ const count = document.getElementById("resultCount");
 const search = document.getElementById("catalogSearch");
 const empty = document.getElementById("emptyState");
 
+// Statystyki globalne wymagają bezpiecznego endpointu (np. Cloudflare Worker).
+// Endpoint powinien przyjmować POST { event: "visit" | "download", date, timezone }
+// i zwracać { visitsToday, downloadsToday }. Puste pole = statystyki niepodłączone.
+const STATS_ENDPOINT = "";
+
+function polishDateKey() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Warsaw", year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(new Date());
+}
+
+function renderStats(data) {
+  if (Number.isFinite(data.visitsToday)) {
+    document.getElementById("visitsToday").textContent = data.visitsToday.toLocaleString("pl-PL");
+  }
+  if (Number.isFinite(data.downloadsToday)) {
+    document.getElementById("downloadsToday").textContent = data.downloadsToday.toLocaleString("pl-PL");
+  }
+}
+
+async function sendStatsEvent(eventName) {
+  if (!STATS_ENDPOINT) return;
+  try {
+    const response = await fetch(STATS_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ event: eventName, date: polishDateKey(), timezone: "Europe/Warsaw" }),
+      keepalive: true
+    });
+    if (!response.ok) throw new Error("Stats endpoint unavailable");
+    const data = await response.json();
+    renderStats(data);
+    document.getElementById("statsStatus").textContent = "Aktualizowane na bieżąco";
+  } catch {
+    document.getElementById("statsStatus").textContent = "Nie udało się połączyć z licznikiem.";
+  }
+}
+
+// Każde wejście liczy się bez logowania. Pobranie liczy się po kliknięciu
+// prawdziwego linku oznaczonego data-download.
+sendStatsEvent("visit");
+document.addEventListener("click", event => {
+  const downloadLink = event.target.closest("a[data-download]");
+  if (downloadLink) sendStatsEvent("download");
+});
+
 function render() {
   const query = search.value.trim().toLocaleLowerCase("pl");
   const visible = resources.filter(resource => {
