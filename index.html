@@ -25,7 +25,7 @@
     </nav>
     <div class="header-actions">
       <button class="header-login" id="loginBtn">Zaloguj się</button>
-      <a class="header-join" id="registerBtn" href="https://discord.gg/Cx3YRKcnr4" target="_blank" rel="noopener noreferrer">Zgłoś paczkę <span>↗</span></a>
+      <button class="header-join" id="registerBtn" type="button">Załóż konto <span>＋</span></button>
       <button class="menu-toggle" id="mobileMenu" aria-label="Otwórz nawigację">☰</button>
     </div>
   </header>
@@ -121,6 +121,43 @@
     <small>© 2026 Block Library. Minecraft is a trademark of Mojang Studios. This project is not affiliated with Mojang or Microsoft.</small>
   </footer>
 
+  <dialog class="modal account-modal" id="accountModal">
+    <form method="dialog"><button class="modal-close" aria-label="Zamknij">×</button></form>
+    <div class="modal-mark">B<span>.</span>L</div>
+    <div class="section-label">BLOCK LIBRARY / KONTO</div>
+    <div id="accountNotice" class="account-notice" hidden></div>
+    <section id="accountAuth">
+      <div class="account-tabs">
+        <button type="button" class="account-tab active" data-account-tab="login">Logowanie</button>
+        <button type="button" class="account-tab" data-account-tab="register">Rejestracja</button>
+      </div>
+      <form id="loginForm" class="account-form">
+        <h3>Witaj ponownie.</h3>
+        <label>E-mail<input name="email" type="email" autocomplete="email" required placeholder="twoj@email.com"></label>
+        <label>Hasło<input name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="••••••••"></label>
+        <button class="header-join account-submit" type="submit">Zaloguj się <span>→</span></button>
+      </form>
+      <form id="registerForm" class="account-form" hidden>
+        <h3>Dołącz do biblioteki.</h3>
+        <label>Nazwa użytkownika<input name="username" type="text" autocomplete="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" placeholder="np. BlockBuilder"></label>
+        <small class="account-hint">3–20 znaków: litery, cyfry i podkreślenie.</small>
+        <label>E-mail<input name="email" type="email" autocomplete="email" required placeholder="twoj@email.com"></label>
+        <label>Hasło<input name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Minimum 8 znaków"></label>
+        <button class="header-join account-submit" type="submit">Utwórz konto <span>→</span></button>
+      </form>
+    </section>
+    <section id="accountProfile" hidden>
+      <h3 id="accountWelcome">Twoje konto</h3>
+      <div class="account-profile-summary">
+        <div class="account-avatar" id="accountAvatar">B</div>
+        <div><strong id="accountUsername"></strong><small id="accountEmail"></small></div>
+      </div>
+      <div class="account-metrics"><div><strong id="accountDownloads">0</strong><span>POBRANIA</span></div><div><strong id="accountBadges">0</strong><span>ODZNAKI</span></div></div>
+      <div class="account-badges" id="accountBadgeList"></div>
+      <a class="outline-button account-profile-link" id="openMyProfile" href="profile.html">Zobacz publiczny profil ↗</a>
+      <button class="account-logout" id="logoutBtn" type="button">Wyloguj się</button>
+    </section>
+  </dialog>
   <dialog class="modal" id="infoModal">
     <form method="dialog"><button class="modal-close" aria-label="Zamknij">×</button></form>
     <div class="modal-mark">B<span>.</span>L</div><div class="section-label">BLOCK LIBRARY</div>
@@ -128,5 +165,8 @@
     <button class="header-join modal-ok" id="modalOk">Rozumiem <span>✓</span></button>
   </dialog>
   <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="accounts.js"></script>
 </body>
 </html>
