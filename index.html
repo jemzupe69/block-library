@@ -38,7 +38,7 @@
         <p class="hero-description">Odkrywaj, zapisuj i pobieraj zasoby tworzone przez społeczność Minecraft. Wszystko, czego szukasz do swojej kolejnej przygody — w jednym miejscu.</p>
         <form class="hero-search" id="heroSearchForm">
           <span class="search-symbol">⌕</span>
-          <input id="heroSearch" type="search" placeholder="Wyszukaj schemat, mapę, mod..." autocomplete="off">
+          <input id="heroSearch" type="search" placeholder="Wyszukaj zasób Minecraft..." autocomplete="off">
           <button type="submit">Przeglądaj <span>→</span></button>
         </form>
         <div class="hero-footnote"><span class="footnote-check">✓</span> Przeglądanie i pobieranie bez konta</div>
@@ -78,19 +78,19 @@
       </div>
       <div class="category-grid">
         <button class="category-card cat-schematics" data-category="Schematy">
-          <span class="cat-number">01</span><span class="cat-art art-blue"><i>▧</i></span>
+          <span class="cat-number">01</span><span class="cat-art art-blue" aria-hidden="true"></span>
           <span class="cat-content"><small>SCHEMATY</small><b>Buduj szybciej.</b><span>Pliki schematów do wykorzystania w Twoim świecie.</span></span><span class="cat-arrow">↗</span>
         </button>
         <button class="category-card cat-maps" data-category="Mapy">
-          <span class="cat-number">02</span><span class="cat-art art-green"><i>⌖</i></span>
+          <span class="cat-number">02</span><span class="cat-art art-green" aria-hidden="true"></span>
           <span class="cat-content"><small>MAPY</small><b>Odkrywaj dalej.</b><span>Nowe miejsca, światy i przygody do przeżycia.</span></span><span class="cat-arrow">↗</span>
         </button>
         <button class="category-card cat-mods" data-category="Mody">
-          <span class="cat-number">03</span><span class="cat-art art-orange"><i>✳</i></span>
+          <span class="cat-number">03</span><span class="cat-art art-orange" aria-hidden="true"></span>
           <span class="cat-content"><small>MODY</small><b>Zmień rozgrywkę.</b><span>Dodatki, które rozszerzają możliwości Minecraft.</span></span><span class="cat-arrow">↗</span>
         </button>
         <button class="category-card cat-packs" data-category="Resourcepacki">
-          <span class="cat-number">04</span><span class="cat-art art-purple"><i>▦</i></span>
+          <span class="cat-number">04</span><span class="cat-art art-purple" aria-hidden="true"></span>
           <span class="cat-content"><small>RESOURCEPACKI</small><b>Nowe spojrzenie.</b><span>Tekstury i style, które odmienią Twój świat.</span></span><span class="cat-arrow">↗</span>
         </button>
       </div>
@@ -98,7 +98,7 @@
 
     <section class="section library-section" id="discover">
       <div class="section-top library-heading">
-        <div><div class="section-label">02 / BIBLIOTEKA</div><h2>Znajdź coś <em>wyjątkowego.</em></h2><p>Przeszukuj zasoby dodane do Block Library.</p></div>
+        <div><div class="section-label">02 / BIBLIOTEKA</div><h2>Znajdź coś <em>wyjątkowego.</em></h2><p>Przeszukuj wyłącznie zasoby faktycznie opublikowane w Block Library.</p></div>
         <div class="library-counter"><strong id="resultCount">0</strong><span>opublikowanych<br>zasobów</span></div>
       </div>
       <div class="catalog-tools">
@@ -113,7 +113,7 @@
       </div>
       <div class="empty-library" id="emptyState">
         <div class="empty-graphic"><span class="empty-cube cube-a"></span><span class="empty-cube cube-b"></span><span class="empty-cube cube-c"></span><span class="empty-plus">＋</span></div>
-        <div class="empty-copy"><span class="empty-label">BIBLIOTEKA CZEKA NA TWÓRCÓW</span><h3>To dopiero początek.</h3><p>Nie ma jeszcze opublikowanych zasobów. Gdy pojawią się pierwsze schematy, mapy, mody i resourcepacki, znajdziesz je właśnie tutaj.</p><button class="outline-button" id="creatorInfo">Dowiedz się o publikowaniu <span>↗</span></button></div>
+        <div class="empty-copy"><span class="empty-label">BIBLIOTEKA CZEKA NA TWÓRCÓW</span><h3>To dopiero początek.</h3><p>Na razie nie ma żadnych opublikowanych plików. Nie pokazujemy fikcyjnych projektów ani atrap pobierania — nowe zasoby pojawią się tutaj dopiero po ich prawdziwym wgraniu.</p><button class="outline-button" id="creatorInfo">Dowiedz się o publikowaniu <span>↗</span></button></div>
       </div>
       <div class="resource-grid" id="resourceGrid"></div>
     </section>
