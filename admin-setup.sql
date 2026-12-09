@@ -5,9 +5,10 @@ create table if not exists public.resources (
  id uuid primary key default gen_random_uuid(), title text not null,
  category text not null check(category in ('Schematy','Mapy','Mody','Resourcepacki')),
  description text not null, download_url text not null, image_url text,
- storage_path text, downloads_count integer not null default 0,
+ storage_path text, image_storage_path text, downloads_count integer not null default 0,
  created_at timestamptz not null default now()
 );
+alter table public.resources add column if not exists image_storage_path text;
 alter table public.resources enable row level security;
 drop policy if exists "Published resources are public" on public.resources;
 create policy "Published resources are public" on public.resources for select using(true);
