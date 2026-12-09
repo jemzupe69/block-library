@@ -27,13 +27,29 @@ function renderStats(data) {
   }
 }
 
+function getDailyVisitorId() {
+  const storageKey = "block-library-visitor-" + polishDateKey();
+  try {
+    let visitorId = localStorage.getItem(storageKey);
+    if (!visitorId) {
+      visitorId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + "-" + Math.random().toString(36).slice(2));
+      localStorage.setItem(storageKey, visitorId);
+    }
+    return visitorId;
+  } catch {
+    return "session-" + String(Date.now()) + "-" + Math.random().toString(36).slice(2);
+  }
+}
+
 async function sendStatsEvent(eventName) {
   if (!STATS_ENDPOINT) return;
   try {
+    const payload = { event: eventName, date: polishDateKey(), timezone: "Europe/Warsaw" };
+    if (eventName === "visit") payload.visitorId = getDailyVisitorId();
     const response = await fetch(STATS_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ event: eventName, date: polishDateKey(), timezone: "Europe/Warsaw" }),
+      body: JSON.stringify(payload),
       keepalive: true
     });
     if (!response.ok) throw new Error("Stats endpoint unavailable");
