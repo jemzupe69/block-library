@@ -63,9 +63,24 @@ export default {
       return json({ error: "Unknown event" }, 400);
     }
 
-    const key = `${event === "visit" ? "visits" : "downloads"}:${date}`;
-    const current = Number(await env.STATS.get(key) || 0);
-    await env.STATS.put(key, String(current + 1), { expirationTtl: 60 * 60 * 24 * 45 });
+    if (event === "visit") {
+      const visitorId = String(body?.visitorId || "");
+      if (!/^[a-zA-Z0-9-]{8,100}$/.test(visitorId)) {
+        return json({ error: "Missing or invalid visitor ID" }, 400);
+      }
+      const uniqueKey = `visitor:${date}:${visitorId}`;
+      const alreadyCounted = await env.STATS.get(uniqueKey);
+      if (!alreadyCounted) {
+        const visitsKey = `visits:${date}`;
+        const currentVisits = Number(await env.STATS.get(visitsKey) || 0);
+        await env.STATS.put(uniqueKey, "1", { expirationTtl: 60 * 60 * 24 * 45 });
+        await env.STATS.put(visitsKey, String(currentVisits + 1), { expirationTtl: 60 * 60 * 24 * 45 });
+      }
+    } else {
+      const downloadsKey = `downloads:${date}`;
+      const currentDownloads = Number(await env.STATS.get(downloadsKey) || 0);
+      await env.STATS.put(downloadsKey, String(currentDownloads + 1), { expirationTtl: 60 * 60 * 24 * 45 });
+    }
 
     return json(await readStats(env, date));
   }
