@@ -1,0 +1,2 @@
+// Publiczny klucz Supabase (publishable) — nigdy nie umieszczaj tutaj service_role/secret.
+window.BLOCK_LIBRARY_ADMIN_CONFIG = {url:"https://tiovjclchoxhhytesqrq.supabase.co",anonKey:"sb_publishable_KsJ2FqYZSv5yExXrAvVHdQ_e-UCHmn1"};
