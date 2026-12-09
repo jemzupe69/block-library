@@ -1,6 +1,6 @@
-// Wklej tutaj dane projektu Supabase: Project URL i publiczny anon/publishable key.
-// Nigdy nie umieszczaj tutaj klucza service_role.
+// Publiczna konfiguracja Supabase dla Block Library.
+// Publishable key jest przeznaczony do użycia w przeglądarce; RLS musi pozostać włączone.
 window.BLOCK_LIBRARY_SUPABASE = {
-  url: "",
-  anonKey: ""
+  url: "https://tiovjclchoxhhytesqrq.supabase.co",
+  anonKey: "sb_publishable_KsJ2FqYZSv5yExXrAvVHdQ_e-UCHmn1"
 };
