@@ -5,9 +5,9 @@
  const client=window.supabase.createClient(config.url,config.anonKey);
  const username=new URLSearchParams(location.search).get("u");
  if(!username){message.textContent="Nie podano nazwy użytkownika.";return;}
- const {data:profile,error}=await client.from("profiles").select("username,avatar_url,downloads_count,created_at").ilike("username",username).maybeSingle();
+ const {data:profile,error}=await client.from("profiles").select("id,username,avatar_url,downloads_count,created_at").ilike("username",username).maybeSingle();
  if(error||!profile){message.textContent="Nie znaleziono takiego profilu.";return;}
- const {data:earned}=await client.from("user_badges").select("earned_at,badges(name,description,icon)").eq("user_id",(await client.from("profiles").select("id").eq("username",profile.username).single()).data.id).order("earned_at",{ascending:true});
+ const {data:earned}=await client.from("user_badges").select("earned_at,badges(name,description,icon)").eq("user_id",profile.id).order("earned_at",{ascending:true});
  document.getElementById("profileContent").hidden=false;
  document.getElementById("profileMessage").hidden=true;
  document.getElementById("profileUsername").textContent=profile.username;
