@@ -130,3 +130,38 @@ a.header-join{display:inline-flex;align-items:center;text-decoration:none}
  .category-card{min-height:255px}
  .cat-art{height:118px}
 }
+
+
+/* Category image and daily statistics polish */
+.art-purple{
+  background-image:
+    linear-gradient(180deg,#07101a00 30%,#080b1078 100%),
+    url("https://static.planetminecraft.com/files/image/minecraft/texture-pack/2026/573/19528196_xl.webp?v=3");
+  background-position:center 48%;
+}
+.art-blue,.art-green,.art-orange{
+  background-image:linear-gradient(180deg,#07101a00 30%,#080b1078 100%),var(--category-image);
+}
+.cat-schematics .cat-art{--category-image:url("https://static.planetminecraft.com/files/image/minecraft/project/2024/536/18351393-large-modern_l.webp?v=3")}
+.cat-maps .cat-art{--category-image:url("https://minecraft.fr/wp-content/uploads/2020/12/across-the-time-2-owsastr.jpg?v=3")}
+.cat-mods .cat-art{--category-image:url("https://media.forgecdn.net/attachments/954/699/creation-jar-mod-screenshot-2.jpg?v=3")}
+.daily-stats{
+  width:calc(100% - 48px);max-width:1236px;margin:-35px auto 100px;
+  padding:18px 24px;display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:22px;
+  border:1px solid var(--line);border-radius:8px;
+  background:linear-gradient(115deg,#121824,#10141d);
+}
+.daily-stat{display:flex;align-items:center;gap:13px}
+.daily-stat-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:8px;
+  color:var(--accent);background:#a98bff18;font-size:21px}
+.daily-stat strong,.daily-stat span:last-child{display:block}
+.daily-stat strong{font:800 21px var(--display);letter-spacing:-.5px}
+.daily-stat div span{margin-top:3px;color:var(--muted);font-size:10px}
+.stats-status{max-width:240px;margin:0;color:#7f8a9b;font-size:9px;line-height:1.6;text-align:right}
+.about-band:after{width:470px;height:470px;right:15%;top:-300px;box-shadow:0 0 0 48px #ffffff06,0 0 0 96px #ffffff04}
+@media(max-width:700px){
+ .daily-stats{width:calc(100% - 36px);margin:-12px auto 72px;padding:16px;grid-template-columns:1fr 1fr;gap:15px}
+ .daily-stat{gap:9px}.daily-stat-icon{width:34px;height:34px}
+ .daily-stat strong{font-size:18px}.daily-stat div span{font-size:9px}
+ .stats-status{grid-column:1/-1;max-width:none;text-align:left;border-top:1px solid var(--line);padding-top:10px}
+}
