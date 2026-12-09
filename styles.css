@@ -139,12 +139,9 @@ a.header-join{display:inline-flex;align-items:center;text-decoration:none}
     url("https://static.planetminecraft.com/files/image/minecraft/texture-pack/2026/573/19528196_xl.webp?v=3");
   background-position:center 48%;
 }
-.art-blue,.art-green,.art-orange{
-  background-image:linear-gradient(180deg,#07101a00 30%,#080b1078 100%),var(--category-image);
-}
-.cat-schematics .cat-art{--category-image:url("https://static.planetminecraft.com/files/image/minecraft/project/2024/536/18351393-large-modern_l.webp?v=3")}
-.cat-maps .cat-art{--category-image:url("https://minecraft.fr/wp-content/uploads/2020/12/across-the-time-2-owsastr.jpg?v=3")}
-.cat-mods .cat-art{--category-image:url("https://media.forgecdn.net/attachments/954/699/creation-jar-mod-screenshot-2.jpg?v=3")}
+.art-blue{background-image:linear-gradient(180deg,#07101a00 30%,#080b1078 100%),url("https://static.planetminecraft.com/files/image/minecraft/project/2024/536/18351393-large-modern_l.webp?v=3")}
+.art-green{background-image:linear-gradient(180deg,#07101a00 30%,#080b1078 100%),url("https://minecraft.fr/wp-content/uploads/2020/12/across-the-time-2-owsastr.jpg?v=3")}
+.art-orange{background-image:linear-gradient(180deg,#07101a00 30%,#080b1078 100%),url("https://media.forgecdn.net/attachments/954/699/creation-jar-mod-screenshot-2.jpg?v=3")}
 .daily-stats{
   width:calc(100% - 48px);max-width:1236px;margin:-35px auto 100px;
   padding:18px 24px;display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:22px;
