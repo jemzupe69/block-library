@@ -35,3 +35,24 @@ using(bucket_id='resources' and public.is_block_library_admin());
 insert into public.admin_users(user_id)
 select id from auth.users where lower(email)=lower('ADMIN_EMAIL')
 on conflict(user_id) do nothing;
+
+
+-- Po cofnięciu zatwierdzenia aktualizuj odznaki projektowe.
+create or replace function public.refresh_creator_badges_after_revoke()
+returns trigger language plpgsql security definer set search_path=public
+as $$
+declare remaining_count integer;
+begin
+ select count(*) into remaining_count from public.approved_projects where user_id=old.user_id;
+ if remaining_count < 1 then
+  delete from public.user_badges where user_id=old.user_id and badge_id='creator_project_1';
+ end if;
+ if remaining_count < 3 then
+  delete from public.user_badges where user_id=old.user_id and badge_id='creator_project_3';
+ end if;
+ return old;
+end;
+$$;
+drop trigger if exists on_project_approval_revoked on public.approved_projects;
+create trigger on_project_approval_revoked after delete on public.approved_projects
+for each row execute procedure public.refresh_creator_badges_after_revoke();
