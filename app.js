@@ -67,6 +67,7 @@ function render() {
     <article class="resource-card">
       <h3>${escapeHTML(resource.title)}</h3>
       <p>${escapeHTML(resource.description)}</p>
+      ${resource.downloadUrl ? `<a class="resource-download" href="${escapeHTML(resource.downloadUrl)}" data-download download>Pobierz <span>↓</span></a>` : ""}
     </article>
   `).join("");
 }
