@@ -25,7 +25,7 @@
     </nav>
     <div class="header-actions">
       <button class="header-login" id="loginBtn">Zaloguj się</button>
-      <button class="header-join" id="registerBtn">Dołącz do nas <span>↗</span></button>
+      <a class="header-join" id="registerBtn" href="https://discord.gg/Cx3YRKcnr4" target="_blank" rel="noopener noreferrer">Zgłoś paczkę <span>↗</span></a>
       <button class="menu-toggle" id="mobileMenu" aria-label="Otwórz nawigację">☰</button>
     </div>
   </header>
@@ -41,27 +41,8 @@
           <input id="heroSearch" type="search" placeholder="Wyszukaj zasób Minecraft..." autocomplete="off">
           <button type="submit">Przeglądaj <span>→</span></button>
         </form>
-        <div class="hero-footnote"><span class="footnote-check">✓</span> Przeglądanie i pobieranie bez konta</div>
+        <div class="hero-footnote"><span class="footnote-check">✓</span> Każda publikacja przechodzi weryfikację administracji</div>
       </div>
-      <div class="hero-visual" aria-label="Abstrakcyjna ilustracja blokowego świata">
-        <div class="visual-glow"></div>
-        <div class="visual-topline"><span>WORLD / 001</span><span>CREATIVE MODE</span></div>
-        <div class="world-window">
-          <div class="world-sky"></div>
-          <div class="world-sun"></div>
-          <div class="world-cloud cloud-one"></div><div class="world-cloud cloud-two"></div>
-          <div class="world-hill hill-back"></div><div class="world-hill hill-front"></div>
-          <div class="world-platform"></div>
-          <div class="world-tree tree-one"><b></b><i></i></div><div class="world-tree tree-two"><b></b><i></i></div>
-          <div class="world-cube cube-one"></div><div class="world-cube cube-two"></div>
-          <div class="world-path"></div>
-          <div class="world-coordinate">X: 128&nbsp;&nbsp; Y: 72&nbsp;&nbsp; Z: -304</div>
-        </div>
-        <div class="visual-bottomline"><span><b></b> YOUR NEXT BUILD</span><span>BLOCK LIBRARY®</span></div>
-        <div class="floating-note note-a"><span class="note-icon">▦</span><span><b>Twoja biblioteka</b><small>Wszystkie zasoby w jednym miejscu</small></span></div>
-        <div class="floating-note note-b"><span class="note-spark">✳</span><span><b>Stworzone przez graczy</b><small>Odkrywaj społeczność</small></span></div>
-      </div>
-      <div class="hero-index">01 <span>—</span> 04</div>
     </section>
 
     <section class="quick-strip" aria-label="Informacje o bibliotece">
@@ -113,15 +94,15 @@
       </div>
       <div class="empty-library" id="emptyState">
         <div class="empty-graphic"><span class="empty-cube cube-a"></span><span class="empty-cube cube-b"></span><span class="empty-cube cube-c"></span><span class="empty-plus">＋</span></div>
-        <div class="empty-copy"><span class="empty-label">BIBLIOTEKA CZEKA NA TWÓRCÓW</span><h3>To dopiero początek.</h3><p>Na razie nie ma żadnych opublikowanych plików. Nie pokazujemy fikcyjnych projektów ani atrap pobierania — nowe zasoby pojawią się tutaj dopiero po ich prawdziwym wgraniu.</p><button class="outline-button" id="creatorInfo">Dowiedz się o publikowaniu <span>↗</span></button></div>
+        <div class="empty-copy"><span class="empty-label">BIBLIOTEKA CZEKA NA TWÓRCÓW</span><h3>To dopiero początek.</h3><p>Na razie nie ma żadnych opublikowanych plików. Nie pokazujemy fikcyjnych projektów ani atrap pobierania — nowe zasoby pojawią się tutaj dopiero po ich prawdziwym wgraniu.</p><a class="outline-button" id="creatorInfo" href="https://discord.gg/Cx3YRKcnr4" target="_blank" rel="noopener noreferrer">Zgłoś paczkę przez ticket na Discordzie <span>↗</span></a></div>
       </div>
       <div class="resource-grid" id="resourceGrid"></div>
     </section>
 
     <section class="about-band" id="about">
       <div class="about-mark">B<span>.</span>L</div>
-      <div class="about-copy"><div class="section-label">03 / O BLOCK LIBRARY</div><h2>Stworzone przez graczy.<br><em>Dla graczy.</em></h2><p>Chcemy stworzyć jedno, przejrzyste miejsce, w którym społeczność Minecraft może dzielić się swoimi projektami, odkrywać inspiracje i oceniać zasoby innych.</p></div>
-      <div class="about-action"><span>MASZ COŚ DO POKAZANIA?</span><button class="header-join" id="creatorInfoBottom">Poznaj strefę twórców ↗</button></div>
+      <div class="about-copy"><div class="section-label">03 / STREFA TWÓRCÓW</div><h2>Najpierw weryfikacja.<br><em>Potem publikacja.</em></h2><p>Chcesz dodać własną paczkę? Otwórz ticket na naszym Discordzie, prześlij plik lub link, kilka zrzutów ekranu oraz wersję Minecraft. Administracja sprawdzi zgłoszenie i poinformuje Cię, czy paczka kwalifikuje się do publikacji.</p></div>
+      <div class="about-action"><span>CHCESZ DODAĆ SWOJĄ PACZKĘ?</span><a class="header-join" id="creatorInfoBottom" href="https://discord.gg/Cx3YRKcnr4" target="_blank" rel="noopener noreferrer">Otwórz ticket na Discordzie ↗</a></div>
     </section>
   </main>
 
