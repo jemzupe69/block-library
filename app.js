@@ -65,23 +65,10 @@ document.getElementById("heroSearchForm").addEventListener("submit", event => {
   document.getElementById("discover").scrollIntoView({ behavior: "smooth" });
 });
 
-function creatorMessage() {
-  showModal(
-    "Strefa twórców",
-    "Panel publikowania, przesyłanie plików i zarządzanie zasobami zostaną uruchomione w kolejnej części projektu. Na stronie nie ma już fikcyjnych publikacji — pojawią się tu dopiero prawdziwe zasoby."
-  );
-}
-
 document.getElementById("loginBtn").addEventListener("click", () => {
   showModal("Logowanie", "System kont użytkowników zostanie uruchomiony po podłączeniu bezpiecznej bazy danych. Na razie możesz przeglądać stronę bez konta.");
 });
 
-document.getElementById("registerBtn").addEventListener("click", () => {
-  showModal("Dołącz do Block Library", "Rejestracja będzie dostępna po uruchomieniu systemu kont użytkowników.");
-});
-
-document.getElementById("creatorInfo").addEventListener("click", creatorMessage);
-document.getElementById("creatorInfoBottom").addEventListener("click", creatorMessage);
 document.getElementById("modalOk").addEventListener("click", () => {
   document.getElementById("infoModal").close();
 });
