@@ -1,0 +1,1 @@
+window.BLOCK_LIBRARY_PUBLIC_CONFIG={url:"https://tiovjclchoxhhytesqrq.supabase.co",anonKey:"sb_publishable_KsJ2FqYZSv5yExXrAvVHdQ_e-UCHmn1"};
