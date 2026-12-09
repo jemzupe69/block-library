@@ -128,10 +128,6 @@ document.getElementById("heroSearchForm").addEventListener("submit", event => {
   document.getElementById("discover").scrollIntoView({ behavior: "smooth" });
 });
 
-document.getElementById("loginBtn").addEventListener("click", () => {
-  showModal("Logowanie", "System kont użytkowników zostanie uruchomiony po podłączeniu bezpiecznej bazy danych. Na razie możesz przeglądać stronę bez konta.");
-});
-
 document.getElementById("modalOk").addEventListener("click", () => {
   document.getElementById("infoModal").close();
 });
