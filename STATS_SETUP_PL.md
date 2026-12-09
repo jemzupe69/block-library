@@ -25,7 +25,7 @@ Strona jest na GitHub Pages, dlatego wspólny licznik wszystkich odwiedzających
 4. Wklej adres Workera między cudzysłowy, bez ukośnika na końcu.
 5. Zapisz zmianę w GitHubie.
 
-Licznik zapisuje osobno odwiedziny i pobrania. Dzień zmienia się o północy czasu polskiego (Europe/Warsaw). Wartości są globalne dla wszystkich odwiedzających; logowanie nie jest wymagane.
+Licznik zapisuje osobno unikalne przeglądarki odwiedzające stronę danego dnia oraz każde kliknięcie rzeczywistego pobrania. Identyfikator odwiedzającego jest losowy i przechowywany lokalnie w przeglądarce do końca danego dnia; nie wymaga konta. Dzień zmienia się o północy czasu polskiego (Europe/Warsaw). Wartości są globalne dla wszystkich odwiedzających; logowanie nie jest wymagane.
 
 ## Pobieranie plików
 
